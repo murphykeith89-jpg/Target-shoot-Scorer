@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Target league</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#c8161d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Targets">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#fff"/><circle cx="100" cy="100" r="84" fill="none" stroke="#171414" stroke-width="1.5"/><circle cx="100" cy="100" r="68" fill="#171414"/><g fill="none" stroke="#fff" stroke-width="1.5"><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="36"/><circle cx="100" cy="100" r="20"/></g><circle cx="100" cy="100" r="5" fill="#fff"/><g fill="#e5343b" stroke="#fff" stroke-width="1.5"><circle cx="82" cy="118" r="8"/><circle cx="108" cy="126" r="8"/><circle cx="68" cy="140" r="8"/></g></svg>
+<div><h1 id="title">Target league</h1><p id="sub">Loading scores…</p></div></header>
+<main>
+<div id="install" hidden><p><strong>Install this app to use it offline.</strong> <span id="i-how"></span></p><button id="i-no">Hide this</button></div>
+<section id="p-league"><div class="seg" id="by" hidden style="margin-bottom:8px"><button data-v="shooter">Shooters</button><button data-v="team">Teams</button></div><div id="table"></div><div class="row" id="tools" hidden><label>Show <select id="fcard"></select></label><button id="copy" style="align-self:end">Copy table as text</button></div><p class="note" id="tie" hidden>Ranked on total score. Ties go to whoever has more tens.</p></section>
+
+<section id="p-score" hidden>
+ <div id="start"><h2 style="margin-top:4px">Score a card</h2>
+  <label>Type of card <select id="card"></select></label><p class="note" id="cardnote"></p>
+  <div class="row"><label class="btn go">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label><label class="btn">Choose a photo<input id="pick" type="file" accept="image/*"></label></div>
+  <div class="row"><button id="sample">Try a practice card</button><button id="manual">Type in a score</button></div>
+  <h2>For a good reading</h2><p>Hold the phone square on, fill the frame with the card, and avoid shadows and glare. Put bright, plain coloured paper behind the card so the holes stand out from both the black and the white.</p></div>
+ <div id="edit" hidden>
+  <div class="total"><span class="big" id="sum"></span><p id="sumnote" aria-live="polite"></p></div>
+  <div id="stage"><svg id="view" role="img" aria-label="Photo of the card with rings and shots marked"></svg><svg id="loupe" hidden></svg></div>
+  <div class="chips" id="bulls"></div>
+  <div class="seg"><button id="m-shots">Shots</button><button id="m-rings">Rings</button><button id="zoom">Zoom in</button></div>
+  <p class="note" id="help"></p>
+  <div class="row"><button id="del">Remove shot</button><button id="count">Leave bull out</button><button id="again">Find shots again</button><button id="undo">Undo</button></div>
+  <p class="note" id="names" aria-live="polite" hidden></p><button id="reread" hidden style="margin-bottom:12px">Read names again</button>
+  <div class="grid"><label>Shooter <select id="who"></select></label><label id="newl" hidden>New shooter’s name <input id="newname" maxlength="60" autocomplete="off"></label><label>Team <select id="team"></select></label><label id="newt" hidden>New team’s name <input id="newteam" maxlength="60" autocomplete="off"></label><label>Date shot <input id="date" type="date"></label></div>
+  <div class="row"><button class="go" id="save">Save score</button><button id="cancel">Discard</button></div>
+ </div></section>
+
+<section id="p-cards" hidden><h2 style="margin-top:4px">Saved cards</h2><div id="results"></div></section>
+
+<section id="p-setup" hidden>
+ <h2 style="margin-top:4px">League</h2><label>Current league <select id="league"></select></label><div class="row"><button id="lnew">Start a new league</button><button id="lren">Rename this league</button></div>
+ <h2>Shooters</h2><ul class="list" id="shooters"></ul><div class="row"><button id="snew">Add a shooter</button></div>
+ <h2>Teams</h2><ul class="list" id="teams"></ul><div class="row"><button id="tnew">Add a team</button></div>
+ <h2>Card types</h2><ul class="list" id="types"></ul><div class="row"><button id="cnew">Add a card type</button></div>
+ <p class="note">Sizes are in millimetres. Check each one against your own cards or rule book before using it for league scores.</p>
+ <h2>Backup</h2><p class="note">Scores and photos are kept only on this phone. <span id="b-last"></span></p>
+ <div class="row"><button id="b-all">Back up</button><button id="b-lite">Back up without photos</button></div>
+ <div class="empty" id="b-ready" hidden><p style="margin-top:0" id="b-size"></p><button class="go" id="b-save">Save the backup file</button></div>
+ <div class="row"><label class="btn">Restore a backup<input id="b-file" type="file" accept=".json,application/json"></label></div>
+ <p class="note">Restoring adds the cards in the file. If a card is already here, the backup’s copy replaces it.</p>
+ <h2>Offline</h2><p class="note" id="b-off">Getting ready for offline use…</p></section>
+</main>
+<nav><a href="#league">League</a><a href="#score">Score</a><a href="#cards">Cards</a><a href="#setup">Setup</a></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="store.js"></script><script src="detect.js"></script><script src="app.js"></script><script src="extra.js"></script></body></html>
